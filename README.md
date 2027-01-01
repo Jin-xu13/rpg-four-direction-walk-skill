@@ -8,13 +8,23 @@ A reusable Agent Skill for generating coherent four-direction 2D RPG walking ani
 
 Install Python 3.10+ and Pillow (only for the helper scripts). The skill itself works with your existing licensed reference footage and art tools.
 
-Install by cloning this repository into your agent’s skill directory (or download and unpack the ZIP). For Codex:
+Install by cloning this repository into your agent’s skill directory (or download and unpack the ZIP). Current [Codex skill discovery documentation](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) specifies `$HOME/.agents/skills` for personal skills and `.agents/skills` within a project for repository skills. Use one location, not both.
 
 ```sh
-git clone https://github.com/Jin-xu13/rpg-four-direction-walk-skill.git ~/.codex/skills/rpg-four-direction-walk
+mkdir -p "$HOME/.agents/skills"
+git clone https://github.com/Jin-xu13/rpg-four-direction-walk-skill.git "$HOME/.agents/skills/rpg-four-direction-walk"
+cd "$HOME/.agents/skills/rpg-four-direction-walk"
 ```
 
-The folder containing `SKILL.md`, `scripts/` and `references/` belongs in your agent's skill directory, e.g. `~/.codex/skills/rpg-four-direction-walk/` (Windows: `%USERPROFILE%\.codex\skills\rpg-four-direction-walk\`). Restart or refresh the agent's skill discovery if needed. Invoke `$rpg-four-direction-walk` or ask “请按照四向 RPG 行走 Skill，用我的已定角色底模先做一个方向的动作样板，参考视频、关键姿势、白模、地图脚点逐项验收。”.
+Windows PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME/.agents/skills" | Out-Null
+git clone https://github.com/Jin-xu13/rpg-four-direction-walk-skill.git "$HOME/.agents/skills/rpg-four-direction-walk"
+Set-Location "$HOME/.agents/skills/rpg-four-direction-walk"
+```
+
+Alternatively, ask Codex's built-in `$skill-installer` to install the repository root under the name `rpg-four-direction-walk`; follow your installed client's instructions. Some existing clients use `~/.codex/skills`; do not duplicate the same skill in both directories. Check the Skills sidebar or `/skills` after installation, restart Codex if it is not visible. Invoke `$rpg-four-direction-walk` or ask “请按照四向 RPG 行走 Skill，用我的已定角色底模先做一个方向的动作样板，参考视频、关键姿势、白模、地图脚点逐项验收。”.
 
 ```sh
 python -m pip install -r requirements.txt
