@@ -1,0 +1,33 @@
+{
+  "technical_status": "PASS",
+  "issues": [],
+  "directions": {
+    "front": {
+      "frames": 8,
+      "support_intervals_checked": 6,
+      "max_planted_error_px": 0.0,
+      "max_strict_rgba_difference_pixels": 0
+    },
+    "left": {
+      "frames": 8,
+      "support_intervals_checked": 6,
+      "max_planted_error_px": 0.0,
+      "max_strict_rgba_difference_pixels": 0
+    },
+    "right": {
+      "frames": 8,
+      "support_intervals_checked": 6,
+      "max_planted_error_px": 0.0,
+      "max_strict_rgba_difference_pixels": 0
+    },
+    "back": {
+      "frames": 8,
+      "support_intervals_checked": 6,
+      "max_planted_error_px": 0.0,
+      "max_strict_rgba_difference_pixels": 0
+    }
+  },
+  "visual_approval": "NOT_ASSESSED",
+  "actual_runtime": "NOT_ASSESSED",
+  "cross_app_rgba": "NOT_ASSESSED"
+}
